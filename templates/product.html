@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Product — YourBrand</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a7c6f" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    /* --- Only product-page specific tweaks --- */
+    .shell{display:grid;grid-template-columns:220px 1fr;gap:1.2rem}
+    @media (max-width:960px){.shell{grid-template-columns:1fr}}
+    .side{border:1px solid var(--line);border-radius:.8rem;padding:1rem;background:#fff;position:sticky;top:84px;height:max-content}
+
+    /* INFO RIGHT; gallery LEFT */
+    .product{display:grid;grid-template-columns:1.1fr 1fr;gap:1.2rem}
+    @media (max-width:1000px){.product{grid-template-columns:1fr}}
+
+    .gallery{display:grid;grid-template-columns:90px 1fr;gap:.8rem}
+    .thumbs{display:grid;gap:.6rem}
+    .thumbs .t{border:1px solid var(--line);border-radius:.5rem;overflow:hidden;cursor:pointer;background:#fff}
+    .thumbs .t img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+
+    .main-img{border:1px solid var(--line);border-radius:.8rem;overflow:hidden;height:560px;background:#f6f6f6;position:relative}
+    .main-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
+    .main-img.mode-zoomin img{transform:scale(1.18)}
+    .main-img.mode-zoomout img{transform:scale(1)}
+
+    .p-info h1{margin:.2rem 0 .2rem}
+    .sku{color:#6b7280;margin-bottom:.4rem}
+    .size{border:1px solid var(--line);background:#fff;padding:.45rem .7rem;border-radius:.5rem;cursor:pointer}
+    .size.active{outline:2px solid var(--ink);outline-offset:2px}
+    .swatch{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);cursor:pointer}
+    .swatch.active{outline:2px solid var(--ink);outline-offset:2px}
+
+    .qty{display:flex;align-items:center;gap:.45rem}
+    .qty input{width:72px;text-align:center;padding:.55rem;border:1px solid var(--line);border-radius:.55rem}
+    .qbtn{border:1px solid var(--line);background:#fff;border-radius:.55rem;padding:.45rem .7rem;cursor:pointer}
+    .cta-row{display:flex;gap:.6rem;margin-top:.7rem}
+    .price{font-weight:800}
+    .price-old{text-decoration:line-through;color:#6b7280}
+
+    .size-table{width:100%;border-collapse:collapse;margin-top:.4rem}
+    .size-table th,.size-table td{border-bottom:1px solid var(--line);padding:.5rem .4rem;text-align:left}
+
+    .related .grid,.deals .grid{margin-top:.6rem}
+    .deal-badge{position:absolute;right:.6rem;top:.6rem;background:#0b3b68;color:#fff;padding:.28rem .55rem;border-radius:999px;font-size:.82rem}
+  </style>
+</head>
+<body>
+
+  <!-- Announcement -->
+  <div class="announce">
+    <div class="container bar">
+      <strong>Free delivery across Pakistan on orders over Rs 5,000</strong>
+      <span>· Cash on Delivery available</span>
+    </div>
+  </div>
+
+  <!-- Full navbar -->
+  <header class="header">
+    <div class="container nav">
+            <a class="logo" href="{{ url_for('home') }}" 
+      style="display:flex;align-items:center;gap:.4rem;">
+      <img src="{{ url_for('static', filename='images/lgo.png') }}"
+      alt="YourBrand"
+      style="height:90px; max-height:60px; width:auto; object-fit:contain;">
+    </a>
+
+
+      <nav class="links" aria-label="Primary">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('all_products') }}">All Products</a>
+        <a href="{{ url_for('new_arrivals') }}">New Arrivals</a>
+        <a href="{{ url_for('sale') }}">Sale</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('policies') }}">Policies</a>
+      </nav>
+
+      <div class="icons">
+        <a class="icon" href="#" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 8.5a6.5 6.5 0 0 1-5.2-2.7V17a5 5 0 1 1-5-5c.3 0 .7 0 1 .1v2.2a2.8 2.8 0 1 0 2.8 2.8V2h3a6.5 6.5 0 0 0 3.4 5.7V8.5Z"/></svg>
+        </a>
+        <a class="icon" href="#" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13 22v-8h3l1-3h-4V9c0-.9.3-1.5 1.6-1.5H17V4.2C16.5 4.1 15.5 4 14.4 4 12 4 10.4 5.4 10.4 8v3H8v3h2.4v8h2.6Z"/></svg>
+        </a>
+        <a class="icon" href="#" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <!-- cart goes to Flask cart route -->
+        <a class="icon cart" href="{{ url_for('cart') }}" aria-label="Cart" title="Cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="9" cy="21" r="1.6"/><circle cx="18" cy="21" r="1.6"/>
+            <path d="M2 3h2l2.2 11A2 2 0 0 0 8.2 16h8.9a2 2 0 0 0 2-1.6L21 7H5.4"/>
+          </svg>
+          <strong><span data-mini-cart>0</span></strong>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <div class="container" style="margin:.6rem 0;color:#6b7280;font-size:.92rem">
+    <a href="{{ url_for('home') }}">Home</a> /
+    <a href="{{ url_for('all_products') }}">Bedsheets</a> /
+    <span id="bcName">Product</span>
+  </div>
+
+  <!-- Page shell -->
+  <div class="container shell">
+    <!-- left mini nav -->
+    <aside class="side" aria-label="Secondary">
+      <div class="brand" style="font-weight:700;margin-bottom:.4rem">YourBrand</div>
+      <nav class="nav">
+        <a href="{{ url_for('home') }}">Home</a><br/>
+        <a href="{{ url_for('new_arrivals') }}">New Arrivals</a><br/>
+        <a href="{{ url_for('all_products') }}">All Products</a><br/>
+        <a href="{{ url_for('sale') }}">Sale</a><br/>
+        <a href="{{ url_for('contact') }}">Contact</a>
+      </nav>
+    </aside>
+
+    <!-- Main product -->
+    <main>
+      <section class="product" id="product">
+        <!-- GALLERY (left) -->
+        <div class="gallery">
+          <div class="thumbs">
+            <button class="t" id="thumb1" aria-label="Image 1"><img id="img1" alt="thumbnail 1"></button>
+            <button class="t" id="thumb2" aria-label="Image 2"><img id="img2" alt="thumbnail 2"></button>
+          </div>
+          <div class="main-img mode-zoomout" id="mainWrap">
+            <img id="mainImg" alt="Product image">
+          </div>
+        </div>
+
+        <!-- INFO (RIGHT) -->
+        <div class="p-info">
+          <h1 id="pName">Product name</h1>
+          <div class="sku" id="pSku">SKU: —</div>
+
+          <div class="rating" style="margin:.3rem 0 .6rem">
+            <span id="pStars" class="stars"></span>
+            <span id="pReviews" class="reviews">(0)</span>
+          </div>
+
+          <div class="price-wrap" style="display:flex;gap:.6rem;align-items:baseline;margin-bottom:.6rem">
+            <div class="price" id="pPrice">Rs. 0</div>
+            <div class="price-old" id="pCompare" hidden>Rs. 0</div>
+          </div>
+
+          <div class="picker">
+            <label style="display:block;margin-bottom:.25rem">Color</label>
+            <div id="pColors" style="display:flex;gap:.45rem;flex-wrap:wrap"></div>
+          </div>
+
+          <div class="picker" style="margin-top:.6rem">
+            <label style="display:block;margin-bottom:.25rem">Size</label>
+            <div id="pSizes" style="display:flex;gap:.45rem;flex-wrap:wrap"></div>
+          </div>
+
+          <div class="qty" style="margin-top:.7rem">
+            <button class="qbtn" id="qMinus" aria-label="Decrease">−</button>
+            <input id="qInput" type="number" min="1" value="1" />
+            <button class="qbtn" id="qPlus" aria-label="Increase">+</button>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn" id="addToCart">Add to cart</button>
+            <button class="btn alt" id="buyNow">Buy now</button>
+          </div>
+
+          <div class="accordion" style="margin-top:.8rem">
+            <details open class="details">
+              <summary>Description</summary>
+              <p id="pDesc">Soft, breathable cotton with color-fast dyes. Machine wash cold; tumble dry low.</p>
+            </details>
+            <details class="details">
+              <summary>Size sheet</summary>
+              <table class="size-table">
+                <thead><tr><th>Size</th><th>Flat Sheet (in)</th><th>Pillowcases</th></tr></thead>
+                <tbody>
+                  <tr><td>Single</td><td>66 × 104</td><td>1</td></tr>
+                  <tr><td>Queen</td><td>90 × 104</td><td>2</td></tr>
+                  <tr><td>King</td><td>102 × 108</td><td>2</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related -->
+      <section class="related" style="margin-top:1.2rem">
+        <div class="sec-head"><h2>You may also like</h2></div>
+        <ul class="grid" id="relatedGrid" role="list"></ul>
+      </section>
+
+      <!-- Deals -->
+      <section class="deals">
+        <div class="sec-head"><h2>Deals</h2><div class="muted">Limited-time savings</div></div>
+        <ul class="grid" id="dealsGrid" role="list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="f-col">
+        <h4>YourBrand</h4>
+        <p>Premium solid-color bedsheets across Pakistan.</p>
+        <p><strong>Email:</strong> <a href="mailto:hello@yourbrand.pk">hello@yourbrand.pk</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+92XXXXXXXXXX">+92-XXX-XXXXXXX</a></p>
+        <div class="social">
+          <a class="icon" href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M21 8.5a6.5 6.5 0 0 1-5.2-2.7V17a5 5 0 1 1-5-5c.3 0 .7 0 1 .1v2.2a2.8 2.8 0 1 0 2.8 2.8V2h3a6.5 6.5 0 0 0 3.4 5.7V8.5Z"/></svg></a>
+          <a class="icon" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M13 22v-8h3l1-3h-4V9c0-.9.3-1.5 1.6-1.5H17V4.2C16.5 4.1 15.5 4 14.4 4 12 4 10.4 5.4 10.4 8v3H8v3h2.4v8h2.6Z"/></svg></a>
+          <a class="icon" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Pages</h4>
+        <ul class="f-links">
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('new_arrivals') }}">New Arrivals</a></li>
+          <li><a href="{{ url_for('all_products') }}">All Products</a></li>
+          <li><a href="{{ url_for('sale') }}">Sale</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Policy</h4>
+        <ul class="f-links">
+          <li><a href="{{ url_for('policies') }}">Privacy Policy</a></li>
+          <li><a href="{{ url_for('policies') }}">Return Policy</a></li>
+          <li><a href="{{ url_for('policies') }}">Shipping Info</a></li>
+          <li><a href="{{ url_for('policies') }}">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Subscribe</h4>
+        <p class="muted">Get updates on new colors & offers.</p>
+        <form id="newsletter" class="subscribe" novalidate>
+          <input id="subEmail" type="email" placeholder="Enter your email" required>
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <p id="subMsg" class="muted" aria-live="polite" style="margin-top:.4rem;"></p>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <small>© <span id="year"></span> YourBrand. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Shared cart / mini-cart logic -->
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+  <!-- ===== Product page JS ===== -->
+  <script>
+    /* Currency formatter */
+    (function(){
+      var nf; try{ nf=new Intl.NumberFormat('en-PK',{maximumFractionDigits:0}); }
+      catch(e){ nf=new Intl.NumberFormat(undefined,{maximumFractionDigits:0}); }
+      window.fmt = function(n){ return 'Rs. ' + nf.format(Number(n||0)); };
+    })();
+
+    /* PRODUCT DATA with static image URLs */
+    const PRODUCTS = [
+      { id:1,  sku:"SKU-001", name:"Classic White Cotton",  price:2299, compareAt:null, rating:4.8, reviews:172,
+        colors:["#ffffff","#f7f0d9"], sizes:["Single","Queen","King"], desc:"Crisp white that brightens any room.",
+        images:["{{ url_for('static', filename='images/p1.png') }}","{{ url_for('static', filename='images/p1.png') }}"] },
+
+      { id:2,  sku:"SKU-002", name:"Charcoal Grey Cotton",  price:2999, compareAt:3299, rating:4.7, reviews:141,
+        colors:["#374151","#0f172a"], sizes:["Single","Queen","King"], desc:"Modern charcoal with elegant depth.",
+        images:["{{ url_for('static', filename='images/p2.jpeg') }}","{{ url_for('static', filename='images/p2.jpeg') }}"] },
+
+      { id:3,  sku:"SKU-003", name:"Olive Green Cotton",    price:2499, compareAt:null, rating:4.6, reviews:128,
+        colors:["#6b8e23","#a8bba2"], sizes:["Single","Queen","King"], desc:"Earthy olive for calm interiors.",
+        images:["{{ url_for('static', filename='images/p3.png') }}","{{ url_for('static', filename='images/p3.png') }}"] },
+
+      { id:4,  sku:"SKU-004", name:"Sand Beige Cotton",     price:2499, compareAt:null, rating:4.8, reviews:116,
+        colors:["#d6c4a0","#e5decf"], sizes:["Single","Queen","King"], desc:"Warm sand with a soft handfeel.",
+        images:["{{ url_for('static', filename='images/p4.png') }}","{{ url_for('static', filename='images/p4.png') }}"] },
+
+      { id:5,  sku:"SKU-005", name:"Navy Blue Cotton",      price:2599, compareAt:null, rating:4.5, reviews:99,
+        colors:["#1e3a8a","#93c5fd"], sizes:["Single","Queen","King"], desc:"Deep navy with rich saturation.",
+        images:["{{ url_for('static', filename='images/p5.png') }}","{{ url_for('static', filename='images/p5.png') }}"] },
+
+      { id:6,  sku:"SKU-006", name:"Sky Blue Cotton",       price:2399, compareAt:null, rating:4.6, reviews:81,
+        colors:["#93c5fd","#0f766e"], sizes:["Single","Queen","King"], desc:"Light sky for airy spaces.",
+        images:["{{ url_for('static', filename='images/p6.png') }}","{{ url_for('static', filename='images/p6.png') }}"] },
+
+      { id:7,  sku:"SKU-007", name:"Blush Pink Cotton",     price:2399, compareAt:null, rating:4.7, reviews:137,
+        colors:["#f2b6c4","#fda4af"], sizes:["Single","Queen","King"], desc:"Soft blush with a romantic vibe.",
+        images:["{{ url_for('static', filename='images/p7.png') }}","{{ url_for('static', filename='images/p7.png') }}"] },
+
+      { id:8,  sku:"SKU-008", name:"Teal Cotton",           price:2599, compareAt:2899, rating:4.6, reviews:74,
+        colors:["#0f766e","#2b8c99"], sizes:["Single","Queen","King"], desc:"Vibrant teal with cool undertones.",
+        images:["{{ url_for('static', filename='images/p8.png') }}","{{ url_for('static', filename='images/p8.png') }}"] },
+
+      { id:9,  sku:"SKU-009", name:"Mustard Cotton",        price:2499, compareAt:null, rating:4.5, reviews:65,
+        colors:["#d97706","#f59e0b"], sizes:["Single","Queen","King"], desc:"Warm mustard for a bold accent.",
+        images:["{{ url_for('static', filename='images/p9.png') }}","{{ url_for('static', filename='images/p9.png') }}"] },
+
+      { id:10, sku:"SKU-010", name:"Maroon Cotton",         price:2999, compareAt:3299, rating:4.8, reviews:88,
+        colors:["#7f1d1d","#7f1d3a"], sizes:["Single","Queen","King"], desc:"Rich maroon, luxe feel.",
+        images:["{{ url_for('static', filename='images/p10.png') }}","{{ url_for('static', filename='images/p10.png') }}"] },
+
+      { id:11, sku:"SKU-011", name:"Lavender Cotton",       price:2499, compareAt:null, rating:4.7, reviews:73,
+        colors:["#b497bd","#c4b5fd"], sizes:["Single","Queen","King"], desc:"Light lavender, calming tone.",
+        images:["{{ url_for('static', filename='images/p11.png') }}","{{ url_for('static', filename='images/p11.png') }}"] },
+
+      { id:12, sku:"SKU-012", name:"Forest Green Cotton",   price:2699, compareAt:null, rating:4.9, reviews:64,
+        colors:["#14532d","#065f46"], sizes:["Single","Queen","King"], desc:"Deep forest green, premium cotton.",
+        images:["{{ url_for('static', filename='images/p12.png') }}","{{ url_for('static', filename='images/p12.png') }}"] },
+
+      { id:13, sku:"SKU-013", name:"Stone Grey Cotton",     price:2399, compareAt:null, rating:4.6, reviews:54,
+        colors:["#6b7280","#9ca3af"], sizes:["Single","Queen","King"], desc:"Neutral stone grey, versatile.",
+        images:["{{ url_for('static', filename='images/p13.png') }}","{{ url_for('static', filename='images/p13.png') }}"] },
+
+      { id:14, sku:"SKU-014", name:"Peach Cotton",          price:2399, compareAt:null, rating:4.6, reviews:41,
+        colors:["#fecaca","#ffedd5"], sizes:["Single","Queen","King"], desc:"Fresh peach with soft warmth.",
+        images:["{{ url_for('static', filename='images/p14.png') }}","{{ url_for('static', filename='images/p14.png') }}"] },
+
+      { id:15, sku:"SKU-015", name:"Jet Black Cotton",      price:2899, compareAt:3199, rating:4.7, reviews:67,
+        colors:["#111827","#000000"], sizes:["Single","Queen","King"], desc:"Classic black with a smooth finish.",
+        images:["{{ url_for('static', filename='images/p15.png') }}","{{ url_for('static', filename='images/p15.png') }}"] },
+    ];
+
+    /* Helpers */
+    const $=s=>document.querySelector(s);
+    const CART_KEY="yb_cart";
+    const getCart=()=>{try{return JSON.parse(localStorage.getItem(CART_KEY))||{items:[]}}catch{return{items:[]}}};
+    const setCart=c=>localStorage.setItem(CART_KEY,JSON.stringify(c));
+    const pid = Number(new URL(location.href).searchParams.get("id") || "1");
+    const P = PRODUCTS.find(p=>p.id===pid) || PRODUCTS[0];
+
+    function starsRow(r){
+      const f=Math.round(r);
+      return `<span class="star"></span>`.repeat(f)+`<span class="star" style="opacity:.25"></span>`.repeat(5-f);
+    }
+    function placeholderFromColor(hex,label){
+      const svg=encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'>
+        <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+          <stop offset='0' stop-color='${hex}' stop-opacity='.95'/>
+          <stop offset='1' stop-color='${hex}' stop-opacity='.8'/>
+        </linearGradient></defs>
+        <rect width='800' height='600' fill='url(#g)'/><text x='28' y='570' fill='white' opacity='.55' font-size='24' font-family='system-ui,Arial'>${label||''}</text></svg>`);
+      return `data:image/svg+xml;charset=utf-8,${svg}`;
+    }
+
+    /* ---- Fill UI ---- */
+    (function(){
+      // Breadcrumb & titles
+      $("#bcName").textContent = P.name;
+      $("#pName").textContent = P.name;
+      $("#pSku").textContent  = "SKU: " + P.sku;
+      $("#pDesc").textContent = P.desc || "";
+      $("#pStars").innerHTML  = starsRow(P.rating);
+      $("#pReviews").textContent = `(${P.reviews} reviews)`;
+      $("#pPrice").textContent = fmt(P.price);
+      const cmp=$("#pCompare"); if(P.compareAt){cmp.hidden=false;cmp.textContent=fmt(P.compareAt)}else{cmp.hidden=true}
+
+      // Colors
+      const colorWrap=$("#pColors");
+      colorWrap.innerHTML = (P.colors||[]).map((h,i)=>`<span class="swatch ${i===0?'active':''}" data-hex="${h}" style="background:${h}"></span>`).join("");
+
+      // Sizes
+      const sizeWrap=$("#pSizes");
+      sizeWrap.innerHTML = (P.sizes||[]).map((s,i)=>`<button class="size ${i===1?'active':''}" data-size="${s}">${s}</button>`).join("");
+
+      // Images
+      const images = Array.isArray(P.images) && P.images.length ? P.images : [];
+      const img1 = images[0] || placeholderFromColor(P.colors?.[0] || "#dddddd", P.name);
+      const img2 = images[1] || img1;
+
+      $("#img1").src = img1; $("#img2").src = img2;
+      const main=$("#mainImg"), wrap=$("#mainWrap"); main.src = img1; wrap.classList.add("mode-zoomout");
+
+      $("#thumb1").addEventListener("click", ()=>{wrap.classList.remove("mode-zoomin");wrap.classList.add("mode-zoomout"); main.src = img1;});
+      $("#thumb2").addEventListener("click", ()=>{wrap.classList.remove("mode-zoomout");wrap.classList.add("mode-zoomin");  main.src = img2;});
+
+      colorWrap.addEventListener("click",(e)=>{
+        const sw=e.target.closest(".swatch"); if(!sw) return;
+        colorWrap.querySelectorAll(".swatch").forEach(x=>x.classList.remove("active"));
+        sw.classList.add("active");
+      });
+      sizeWrap.addEventListener("click",(e)=>{
+        const b=e.target.closest(".size"); if(!b) return;
+        sizeWrap.querySelectorAll(".size").forEach(x=>x.classList.remove("active"));
+        b.classList.add("active");
+      });
+    })();
+
+    /* Qty & Cart */
+    $("#qMinus").addEventListener("click",()=>{const el=$("#qInput");el.value=Math.max(1,(+el.value||1)-1)});
+    $("#qPlus").addEventListener("click",()=>{const el=$("#qInput");el.value=Math.max(1,(+el.value||1)+1)});
+    function addToCart(){
+      const size = ($("#pSizes .size.active")||{}).dataset?.size || "Single";
+      const color= ($("#pColors .swatch.active")||{}).dataset?.hex || "#ffffff";
+      const qty  = Math.max(1, +$("#qInput").value || 1);
+      const c=getCart();
+      const key=`${P.id}|${size}|${color}`;
+      const existing=c.items.find(i=>`${i.id}|${i.size}|${i.color}`===key);
+      if(existing) existing.qty+=qty; else c.items.push({id:P.id,name:P.name,price:P.price,size,color,qty});
+      setCart(c); alert("Added to cart");
+    }
+    $("#addToCart").addEventListener("click", addToCart);
+    $("#buyNow").addEventListener("click", ()=>{ 
+      addToCart(); 
+      // go to Flask cart route
+      location.href="{{ url_for('cart') }}"; 
+    });
+
+    /* Cards for related & deals */
+    function card(p){
+      const img=(p.images&&p.images[0]) || placeholderFromColor((p.colors&&p.colors[0])||"#ddd", p.name);
+      return `<li class="card">
+        <a class="card-link" href="{{ url_for('product') }}?id=${p.id}">
+          <div class="thumb"><img class="prod-img" src="${img}" alt="${p.name}"></div>
+          <div class="pad">
+            <h3>${p.name}</h3>
+            <div class="rating"><span class="stars">${"<span class='star'></span>".repeat(5)}</span> <span class="reviews">(${p.reviews})</span></div>
+            <div class="row"><span class="price">${fmt(p.price)}</span>${p.compareAt?` <span class="price-old">${fmt(p.compareAt)}</span>`:""}</div>
+          </div>
+        </a>
+      </li>`;
+    }
+    const others = PRODUCTS.filter(x=>x.id!==P.id);
+    $("#relatedGrid").innerHTML = others.slice(0,4).map(card).join("");
+    $("#dealsGrid").innerHTML   = others.filter(x=>x.compareAt).slice(0,4).map(card).join("");
+
+    /* Footer bits */
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("newsletter").addEventListener("submit",(e)=>{
+      e.preventDefault();
+      const v=document.getElementById("subEmail")?.value.trim();
+      document.getElementById("subMsg").textContent=v?"Thanks! You’re subscribed.":"Please enter a valid email.";
+      if(v) e.target.reset();
+    });
+  </script>
+</body>
+</html>

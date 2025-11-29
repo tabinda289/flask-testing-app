@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sale — YourBrand Bedsheets</title>
+  <link rel="icon" type="image/png"
+    href="{{ url_for('static', filename='images/imagee.png') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a7c6f" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announce">
+    <div class="container bar">
+      <strong>Free delivery across Pakistan on orders over Rs 5,000</strong>
+      <span>· Cash on Delivery available</span>
+    </div>
+  </div>
+
+  <!-- Main header / nav -->
+  <header class="header">
+    <div class="container nav">
+            <a class="logo" href="{{ url_for('home') }}" 
+      style="display:flex;align-items:center;gap:.4rem;">
+      <img src="{{ url_for('static', filename='images/lgo.png') }}"
+      alt="YourBrand"
+      style="height:90px; max-height:60px; width:auto; object-fit:contain;">
+    </a>
+
+      <nav class="links" aria-label="Primary">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('all_products') }}">All Products</a>
+        <a href="{{ url_for('new_arrivals') }}">New Arrivals</a>
+        <a href="{{ url_for('sale') }}">Sale</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('policies') }}">Policies</a>
+      </nav>
+
+      <div class="icons">
+        <a class="icon" href="#" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M21 8.5a6.5 6.5 0 0 1-5.2-2.7V17a5 5 0 1 1-5-5c.3 0 .7 0 1 .1v2.2a2.8 2.8 0 1 0 2.8 2.8V2h3a6.5 6.5 0 0 0 3.4 5.7V8.5Z"/>
+          </svg>
+        </a>
+        <a class="icon" href="#" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M13 22v-8h3l1-3h-4V9c0-.9.3-1.5 1.6-1.5H17V4.2C16.5 4.1 15.5 4 14.4 4 12 4 10.4 5.4 10.4 8v3H8v3h2.4v8h2.6Z"/>
+          </svg>
+        </a>
+        <a class="icon" href="#" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="3.5"/>
+            <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a class="icon" href="{{ url_for('contact') }}" aria-label="Contact" title="Contact">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M22 16.9v2a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3.1A18.7 18.7 0 0 1 3.2 8.5 19 19 0 0 1 .1 0 2 2 0 0 1 2 .1h2a2 2 0 0 1 2 1.7c.2 1.2.5 2.4.9 3.5a2 2 0 0 1-.4 2.1l-1 1a16 16 0 0 0 6.8 6.8l1-1a2 2 0 0 1 2.1-.4 16 16 0 0 0 3.5.9A2 2 0 0 1 22 16.9Z"/>
+          </svg>
+        </a>
+        <!-- cart now uses Flask route -->
+        <a class="icon cart" href="{{ url_for('cart') }}" aria-label="Cart" title="Cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="9" cy="21" r="1.6"/><circle cx="18" cy="21" r="1.6"/>
+            <path d="M2 3h2l2.2 11A2 2 0 0 0 8.2 16h8.9a2 2 0 0 0 2-1.6L21 7H5.4"/>
+          </svg>
+          <strong><span data-mini-cart>0</span></strong>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SALE HERO WITH VIDEO -->
+  <section class="sale-hero" aria-label="Sale banner">
+    <video autoplay muted loop playsinline>
+      <source src="{{ url_for('static', filename='images/bedsheet.mp4') }}" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="sale-hero-inner">
+      <div class="container">
+        <div class="sale-hero-text">
+          <p class="kicker">Limited time sale</p>
+          <h1>Up to 30% off selected solid bedsheets</h1>
+          <p>Refresh your bedroom with ultra-soft cotton in our best-selling shades.</p>
+          <a href="#saleProducts" class="btn">Shop the sale</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALE PRODUCTS GRID -->
+  <section class="sale-products">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Sale Picks</h2>
+        <p class="muted">Discounted colors · Limited stock</p>
+      </div>
+
+      <ul class="grid" id="saleProducts" role="list">
+        <!-- Cards are injected by JS -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- DARK STRIP WITH OFFERS -->
+  <section class="sale-strip">
+    <div class="container sale-strip-grid">
+      <div class="sale-pill">
+        <strong>Free delivery over Rs 5,000</strong>
+        <span>Automatically applied at checkout on all sale orders.</span>
+      </div>
+      <div class="sale-pill">
+        <strong>Extra 10% off 2+ sets</strong>
+        <span>Mix & match any two sale colors in one order.</span>
+      </div>
+      <div class="sale-pill">
+        <strong>7-day easy exchange</strong>
+        <span>If the color doesn’t match your room, we’ll help you swap.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="f-col">
+          <h4>YourBrand</h4>
+          <p>Premium solid-color bedsheets across Pakistan.</p>
+          <p><strong>Email:</strong> <a href="mailto:hello@yourbrand.pk">hello@yourbrand.pk</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+92XXXXXXXXXX">+92-XXX-XXXXXXX</a></p>
+          <div class="social">
+            <a class="icon" href="#" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff">
+                <path d="M21 8.5a6.5 6.5 0 0 1-5.2-2.7V17a5 5 0 1 1-5-5c.3 0 .7 0 1 .1v2.2a2.8 2.8 0 1 0 2.8 2.8V2h3a6.5 6.5 0 0 0 3.4 5.7V8.5Z"/>
+              </svg>
+            </a>
+            <a class="icon" href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff">
+                <path d="M13 22v-8h3l1-3h-4V9c0-.9.3-1.5 1.6-1.5H17V4.2C16.5 4.1 15.5 4 14.4 4 12 4 10.4 5.4 10.4 8v3H8v3h2.4v8h2.6Z"/>
+              </svg>
+            </a>
+            <a class="icon" href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="3.5"/>
+                <circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="f-col">
+          <h4>Pages</h4>
+          <ul class="f-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('new_arrivals') }}">New Arrivals</a></li>
+            <li><a href="{{ url_for('all_products') }}">All Products</a></li>
+            <li><a href="{{ url_for('sale') }}">Sale</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="f-col">
+          <h4>Policy</h4>
+          <ul class="f-links">
+            <li><a href="{{ url_for('policies') }}">Privacy Policy</a></li>
+            <li><a href="{{ url_for('policies') }}">Return Policy</a></li>
+            <li><a href="{{ url_for('policies') }}">Shipping Info</a></li>
+            <li><a href="{{ url_for('policies') }}">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="f-col">
+          <h4>Subscribe</h4>
+          <p class="muted">Get updates on new colors & offers.</p>
+          <form id="newsletter" class="subscribe" novalidate>
+            <input id="subEmail" type="email" placeholder="Enter your email" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+          <p id="subMsg" class="muted" aria-live="polite" style="margin-top:.4rem;"></p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <small>© <span id="year"></span> YourBrand. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global cart script -->
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+  <!-- Sale page JS -->
+  <script>
+    (function(){
+      // PKR formatter
+      let nf;
+      try { nf = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 }); }
+      catch(e){ nf = null; }
+      function fmtPKR(n){
+        const num = Number(n || 0);
+        return "Rs. " + (nf ? nf.format(num) : num.toLocaleString());
+      }
+
+      // Sale products (IDs match product.html dataset)
+      const SALE_PRODUCTS = [
+        {
+          id: 2,
+          sku: "SKU-002",
+          name: "Charcoal Grey Cotton",
+          price: 2999,
+          compareAt: 3299,
+          image: "{{ url_for('static', filename='images/p2.jpeg') }}",
+          colorName: "Charcoal",
+          colorHex: "#374151"
+        },
+        {
+          id: 8,
+          sku: "SKU-008",
+          name: "Teal Cotton",
+          price: 2599,
+          compareAt: 2899,
+          image: "{{ url_for('static', filename='images/p8.png') }}",
+          colorName: "Teal",
+          colorHex: "#0f766e"
+        },
+        {
+          id: 10,
+          sku: "SKU-010",
+          name: "Maroon Cotton",
+          price: 2999,
+          compareAt: 3299,
+          image: "{{ url_for('static', filename='images/p10.png') }}",
+          colorName: "Maroon",
+          colorHex: "#7f1d1d"
+        },
+        {
+          id: 15,
+          sku: "SKU-015",
+          name: "Jet Black Cotton",
+          price: 2899,
+          compareAt: 3199,
+          image: "{{ url_for('static', filename='images/p15.png') }}",
+          colorName: "Jet Black",
+          colorHex: "#111827"
+        }
+      ];
+
+      function calcSave(p){
+        if(!p.compareAt || !p.price) return 0;
+        const s = 1 - p.price / p.compareAt;
+        return Math.max(0, Math.round(s * 100));
+      }
+
+      const grid = document.getElementById("saleProducts");
+      grid.innerHTML = SALE_PRODUCTS.map(p => {
+        const save = calcSave(p);
+        const priceHtml =
+          `<span class="price">${fmtPKR(p.price)}</span>` +
+          ` <span class="price-old">${fmtPKR(p.compareAt)}</span>`;
+        return `
+<li class="card" data-product data-sku="${p.sku}" data-title="${p.name}" data-price="${p.price}">
+  <div class="thumb">
+    <a class="card-link" href="{{ url_for('product') }}?id=${p.id}">
+      <img class="prod-img" src="${p.image}" alt="${p.name}">
+      <span class="tag">Sale</span>
+      <span class="badge-sale">${save ? `Save ${save}%` : "On Sale"}</span>
+    </a>
+    <div class="thumb-actions">
+      <button class="btn" type="button"
+              data-add-to-cart
+              data-sku="${p.sku}"
+              data-title="${p.name}"
+              data-price="${p.price}"
+              data-size="Queen"
+              data-color-name="${p.colorName}"
+              data-color-hex="${p.colorHex}">
+        Add to cart
+      </button>
+      <button class="btn alt" type="button"
+              data-buy-now
+              data-sku="${p.sku}"
+              data-title="${p.name}"
+              data-price="${p.price}"
+              data-size="Queen"
+              data-color-name="${p.colorName}"
+              data-color-hex="${p.colorHex}">
+        Buy now
+      </button>
+    </div>
+  </div>
+  <div class="pad">
+    <h3>${p.name}</h3>
+    <p class="muted" style="margin:.1rem 0 .4rem;">Single · Queen · King</p>
+    <div class="row">
+      ${priceHtml}
+      ${save ? `<span class="deal-tag">SAVE ${save}%</span>` : ""}
+    </div>
+  </div>
+</li>`;
+      }).join("");
+
+      // "Buy now" buttons: add to cart then go straight to checkout
+      document.querySelectorAll("[data-buy-now]").forEach(btn => {
+        btn.addEventListener("click", function(e){
+          e.preventDefault();
+          e.stopPropagation();
+
+          const wrap = btn.closest("[data-product]");
+          const item = {
+            sku: wrap?.dataset.sku || btn.dataset.sku || "SKU",
+            title: wrap?.dataset.title || btn.dataset.title || "Bedsheet",
+            price: parseInt(wrap?.dataset.price || btn.dataset.price || "0"),
+            qty: 1,
+            size: btn.dataset.size || "Queen",
+            colorName: btn.dataset.colorName || "Default",
+            colorHex: btn.dataset.colorHex || "#000000",
+            image: wrap?.querySelector("img")?.getAttribute("src") || ""
+          };
+
+          if(!item.size || !item.colorName){
+            alert("Please select a size and color first.");
+            return;
+          }
+
+          Cart.add(item);
+          // go to Flask checkout route
+          location.href = "{{ url_for('checkout') }}";
+        });
+      });
+
+      // Footer year + newsletter behaviour
+      const yearEl = document.getElementById("year");
+      if(yearEl) yearEl.textContent = (new Date()).getFullYear();
+
+      const newsletter = document.getElementById("newsletter");
+      if(newsletter){
+        newsletter.addEventListener("submit", function(e){
+          e.preventDefault();
+          const v = document.getElementById("subEmail").value.trim();
+          document.getElementById("subMsg").textContent = v
+            ? "Thanks! You’re subscribed."
+            : "Please enter a valid email.";
+          if(v) this.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

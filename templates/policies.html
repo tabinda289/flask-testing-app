@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Policies — YourBrand</title>
+  <link rel="icon" type="image/png"
+    href="{{ url_for('static', filename='images/imagee.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+  <!-- Announcement -->
+  <div class="announce">
+    <div class="container bar">
+      <strong>Free delivery across Pakistan on orders over Rs 5,000</strong>
+      <span>· Cash on Delivery available</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+            <a class="logo" href="{{ url_for('home') }}" 
+      style="display:flex;align-items:center;gap:.4rem;">
+      <img src="{{ url_for('static', filename='images/lgo.png') }}"
+      alt="YourBrand"
+      style="height:90px; max-height:60px; width:auto; object-fit:contain;">
+    </a>
+
+
+      <nav class="links" aria-label="Primary">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('all_products') }}">All Products</a>
+        <a href="{{ url_for('new_arrivals') }}">New Arrivals</a>
+        <a href="{{ url_for('sale') }}">Sale</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('policies') }}">Policies</a>
+      </nav>
+
+      <div class="icons">
+        <a class="icon" href="#" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 8.5a6.5 6.5 0 0 1-5.2-2.7V17a5 5 0 1 1-5-5c.3 0 .7 0 1 .1v2.2a2.8 2.8 0 1 0 2.8 2.8V2h3a6.5 6.5 0 0 0 3.4 5.7V8.5Z"/></svg>
+        </a>
+        <a class="icon" href="#" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13 22v-8h3l1-3h-4V9c0-.9.3-1.5 1.6-1.5H17V4.2C16.5 4.1 15.5 4 14.4 4 12 4 10.4 5.4 10.4 8v3H8v3h2.4v8h2.6Z"/></svg>
+        </a>
+        <a class="icon" href="#" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <!-- cart now uses Flask route -->
+        <a class="icon cart" href="{{ url_for('cart') }}" aria-label="Cart" title="Cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="9" cy="21" r="1.6"/><circle cx="18" cy="21" r="1.6"/>
+            <path d="M2 3h2l2.2 11A2 2 0 0 0 8.2 16h8.9a2 2 0 0 0 2-1.6L21 7H5.4"/>
+          </svg>
+          <strong><span data-mini-cart>0</span></strong>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container" style="margin:1.8rem 0 2.4rem; max-width:960px;">
+    <header style="margin-bottom:1.6rem;">
+      <p class="muted" style="text-transform:uppercase;font-size:.8rem;letter-spacing:.08em;">Store policies</p>
+      <h1 style="font-size:2rem;margin:.2rem 0 .6rem;">How shopping works at YourBrand</h1>
+      <p class="muted" style="max-width:640px;">
+        Please read the details below for shipping, returns, and how we protect your information.
+      </p>
+    </header>
+
+    <div style="display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:2rem;align-items:flex-start;">
+      <!-- LEFT: Policy content -->
+      <div>
+
+        <!-- Shipping -->
+        <section style="margin-bottom:1.6rem;padding:1.2rem 1.4rem;border-radius:.8rem;border:1px solid var(--line);background:#fff;">
+          <h3 style="margin:0 0 .4rem;">Shipping</h3>
+          <p class="muted" style="margin:0 0 .6rem;">
+            We deliver across Pakistan via trusted courier partners.
+          </p>
+          <ul style="margin:0;padding-left:1.1rem;font-size:.95rem;line-height:1.5;">
+            <li>Standard delivery time is usually <strong>2–5 working days</strong>, depending on your city.</li>
+            <li>Delivery timelines may vary on weekends, public holidays, or due to courier delays.</li>
+            <li>You will receive a confirmation call or WhatsApp message before dispatch.</li>
+          </ul>
+        </section>
+
+        <!-- Returns & Exchange -->
+        <section style="margin-bottom:1.6rem;padding:1.2rem 1.4rem;border-radius:.8rem;border:1px solid var(--line);background:#fff;">
+          <h3 style="margin:0 0 .4rem;">Return & Exchange Policy</h3>
+          <p class="muted" style="margin:0 0 .6rem;">
+            We want you to be fully happy with your order. If something isn’t right, we’re here to help.
+          </p>
+          <ul style="margin:0;padding-left:1.1rem;font-size:.95rem;line-height:1.5;">
+            <li>
+              <strong>100% return within 15 days</strong> of delivery for change of mind, size, or color issues,
+              as long as the product is unused, unwashed, and in original packaging.
+            </li>
+            <li>
+              <strong>Defected / wrong product:</strong> if you receive a damaged, defective, or incorrect item,
+              you can request a replacement or return within <strong>30 days</strong> of delivery.
+            </li>
+            <li>
+              Please keep the original packing, tags, and invoice for a smooth return process.
+            </li>
+            <li>
+              For hygiene reasons, used or washed bedding cannot be accepted unless there is a genuine defect.
+            </li>
+          </ul>
+        </section>
+
+        <!-- How to request a return -->
+        <section style="margin-bottom:1.6rem;padding:1.2rem 1.4rem;border-radius:.8rem;border:1px solid var(--line);background:#fff;">
+          <h3 style="margin:0 0 .4rem;">How to request a return</h3>
+          <p style="margin:0;font-size:.95rem;line-height:1.5;">
+            To start a return or report a defect, please contact our support team on WhatsApp or email with your
+            <strong>order number</strong>, <strong>name</strong>, and a few <strong>clear product photos</strong>.
+            Our team will guide you through the next steps.
+          </p>
+        </section>
+
+        <!-- Privacy -->
+        <section style="padding:1.2rem 1.4rem;border-radius:.8rem;border:1px solid var(--line);background:#fff;">
+          <h3 style="margin:0 0 .4rem;">Privacy & Data</h3>
+          <p class="muted" style="margin:0 0 .6rem;">
+            Your information is handled with care and used only to serve you better.
+          </p>
+          <ul style="margin:0;padding-left:1.1rem;font-size:.95rem;line-height:1.5;">
+            <li>We collect your name, contact details, and address to process and deliver your orders.</li>
+            <li>We may use your number or email to share order updates or resolve queries.</li>
+            <li>Your details are <strong>not shared or sold</strong> to third parties for marketing without your consent.</li>
+            <li>
+              You can request us to update or remove your contact details from our marketing list at any time.
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- RIGHT: Quick summary card -->
+      <aside style="position:sticky;top:6.5rem;align-self:flex-start;">
+        <div style="padding:1.1rem 1.3rem;border-radius:.9rem;border:1px solid var(--line);background:#f9fafb;">
+          <h4 style="margin:0 0 .5rem;">Quick summary</h4>
+          <ul style="margin:0;padding-left:1.1rem;font-size:.9rem;line-height:1.6;">
+            <li><strong>Shipping:</strong> 2–5 working days (city & courier dependent).</li>
+            <li><strong>Returns:</strong> 100% return accepted within <strong>15 days</strong> if unused.</li>
+            <li><strong>Defected items:</strong> return / replacement within <strong>30 days</strong>.</li>
+            <li><strong>Privacy:</strong> your data is only used to process orders & support you.</li>
+          </ul>
+          <p class="muted" style="margin:.7rem 0 0;font-size:.85rem;">
+            Still have a question? Reach out via our Contact page and we’ll be happy to help.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="f-col">
+          <h4>YourBrand</h4>
+          <p>Premium solid-color bedsheets across Pakistan.</p>
+          <p><strong>Email:</strong> <a href="mailto:hello@yourbrand.pk">hello@yourbrand.pk</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+92XXXXXXXXXX">+92-XXX-XXXXXXX</a></p>
+          <div class="social">
+            <a class="icon" href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M21 8.5a6.5 6.5 0 0 1-5.2-2.7V17a5 5 0 1 1-5-5c.3 0 .7 0 1 .1v2.2a2.8 2.8 0 1 0 2.8 2.8V2h3a6.5 6.5 0 0 0 3.4 5.7V8.5Z"/></svg></a>
+            <a class="icon" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M13 22v-8h3l1-3h-4V9c0-.9.3-1.5 1.6-1.5H17V4.2C16.5 4.1 15.5 4 14.4 4 12 4 10.4 5.4 10.4 8v3H8v3h2.4v8h2.6Z"/></svg></a>
+            <a class="icon" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></a>
+          </div>
+        </div>
+        <div class="f-col">
+          <h4>Pages</h4>
+          <ul class="f-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('new_arrivals') }}">New Arrivals</a></li>
+            <li><a href="{{ url_for('all_products') }}">All Products</a></li>
+            <li><a href="{{ url_for('sale') }}">Sale</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4>Policy</h4>
+          <ul class="f-links">
+            <li><a href="{{ url_for('policies') }}">Privacy Policy</a></li>
+            <li><a href="{{ url_for('policies') }}">Return Policy</a></li>
+            <li><a href="{{ url_for('policies') }}">Shipping Info</a></li>
+            <li><a href="{{ url_for('policies') }}">Terms & Conditions</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4>Subscribe</h4>
+          <p class="muted">Get updates on new colors & offers.</p>
+          <form id="newsletter" class="subscribe" novalidate>
+            <input id="subEmail" type="email" placeholder="Enter your email" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+          <p id="subMsg" class="muted" aria-live="polite" style="margin-top:.4rem;"></p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <small>© <span id="year"></span> YourBrand. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global cart / mini-cart script -->
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+  <!-- Footer year + newsletter JS -->
+  <script>
+    const y = document.getElementById("year");
+    if (y) y.textContent = new Date().getFullYear();
+
+    const newsletter = document.getElementById("newsletter");
+    if(newsletter){
+      newsletter.addEventListener("submit", function(e){
+        e.preventDefault();
+        const emailEl = document.getElementById("subEmail");
+        const msg = document.getElementById("subMsg");
+        const v = emailEl ? emailEl.value.trim() : "";
+        if(!v){
+          if(msg) msg.textContent = "Please enter a valid email.";
+        } else {
+          if(msg) msg.textContent = "Thanks! You’re subscribed.";
+          if(emailEl) emailEl.value = "";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

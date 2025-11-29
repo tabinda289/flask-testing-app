@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>All Bedsheets — YourBrand</title>
+  <link rel="icon" type="image/png"
+    href="{{ url_for('static', filename='images/imagee.png') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a7c6f" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announce">
+    <div class="container bar">
+      <strong>Free delivery across Pakistan on orders over Rs 5,000</strong>
+      <span>· Cash on Delivery available</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+            <a class="logo" href="{{ url_for('home') }}" 
+      style="display:flex;align-items:center;gap:.4rem;">
+      <img src="{{ url_for('static', filename='images/lgo.png') }}"
+      alt="YourBrand"
+      style="height:90px; max-height:60px; width:auto; object-fit:contain;">
+    </a>
+
+
+      <nav class="links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('all_products') }}">All Products</a>
+        <a href="{{ url_for('new_arrivals') }}">New Arrivals</a>
+        <a href="{{ url_for('sale') }}">Sale</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('policies') }}">Policies</a>
+      </nav>
+
+      <div class="icons">
+        <a class="icon cart" href="{{ url_for('cart') }}">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <circle cx="9" cy="21" r="1.6"/>
+            <circle cx="18" cy="21" r="1.6"/>
+            <path d="M2 3h2l2.2 11a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21 7H5.4"/>
+          </svg>
+          <strong><span data-mini-cart>0</span></strong>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="ap-hero">
+    <div class="container ap-hero-inner">
+      <div class="ap-hero-text">
+        <p class="kicker">All Bedsheets</p>
+        <h1>Modern bedding for every room</h1>
+        <p>Browse our full range of solid-color bedsheets in soft, breathable cotton.</p>
+        <a class="btn" href="#all-products">Shop the collection</a>
+      </div>
+      <div class="ap-hero-img">
+        <img src="{{ url_for('static', filename='images/p3.png') }}">
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <section class="ap-strip">
+    <div class="container ap-strip-row">
+      <a class="ap-tile" href="#all-products">
+        <h3>We pick, you sleep better</h3>
+        <p>Curated bundles ready for every bed size.</p>
+      </a>
+      <a class="ap-tile ap-tile--green" href="#all-products">
+        <h3>Everyday essentials</h3>
+        <p>Our most-loved, easy-to-style colors.</p>
+      </a>
+      <a class="ap-tile ap-tile--blue" href="#all-products">
+        <h3>Your personal style</h3>
+        <p>Match your decor with more than 15 shades.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUCT GRID -->
+  <section class="ap-products" id="all-products">
+    <div class="container">
+      <div class="sec-head">
+        <h2>All Products</h2>
+      </div>
+
+      <div class="ap-tabs">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="special">Special</button>
+        <button data-filter="bestseller">Best Sellers</button>
+        <button data-filter="featured">Featured Products</button>
+      </div>
+
+      <ul class="grid" id="apGrid"></ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-bottom">
+        <small>© <span id="year"></span> YourBrand. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+  <script>
+    // Formatter
+    const fmtPKR = n => "Rs. " + Number(n).toLocaleString();
+
+    // Products
+    const PRODUCTS = [
+      {id:1, sku:"SKU-BS-001", name:"Classic White Cotton", price:2299, compareAt:null,
+        image:"{{ url_for('static', filename='images/p12.png') }}", tags:["bestseller","featured"]},
+      {id:2, sku:"SKU-BS-002", name:"Charcoal Grey Cotton", price:2999, compareAt:3299,
+        image:"{{ url_for('static', filename='images/p1.png') }}", tags:["special","bestseller"]},
+      {id:3, sku:"SKU-BS-003", name:"Olive Green Cotton", price:2499,
+        image:"{{ url_for('static', filename='images/p12.png') }}", tags:["featured"]},
+      {id:4, sku:"SKU-BS-004", name:"Sand Beige Cotton", price:2499,
+        image:"{{ url_for('static', filename='images/p1.png') }}", tags:["special"]},
+      {id:5, sku:"SKU-BS-005", name:"Navy Blue Cotton", price:2599,
+        image:"{{ url_for('static', filename='images/p12.png') }}", tags:["featured"]},
+
+      {id:6, sku:"SKU-BS-006", name:"Sky Blue Cotton", price:2399,
+        image:"{{ url_for('static', filename='images/p5.png') }}", tags:["special"]},
+      {id:7, sku:"SKU-BS-007", name:"Blush Pink Cotton", price:2399,
+        image:"{{ url_for('static', filename='images/p12.png') }}", tags:["bestseller","featured"]},
+      {id:8, sku:"SKU-BS-008", name:"Teal Cotton", price:2599,
+        image:"{{ url_for('static', filename='images/p4.png') }}", tags:["special"]},
+      {id:9, sku:"SKU-BS-009", name:"Mustard Cotton", price:2499,
+        image:"{{ url_for('static', filename='images/p1.png') }}", tags:["featured"]},
+      {id:10, sku:"SKU-BS-010", name:"Maroon Cotton", price:2999,
+        image:"{{ url_for('static', filename='images/p12.png') }}", tags:["bestseller","special"]},
+
+      {id:11, sku:"SKU-BS-011", name:"Lavender Cotton", price:2499,
+        image:"{{ url_for('static', filename='images/p11.png') }}", tags:["featured"]},
+      {id:12, sku:"SKU-BS-012", name:"Forest Green Cotton", price:2699,
+        image:"{{ url_for('static', filename='images/p12.png') }}", tags:["bestseller"]},
+      {id:13, sku:"SKU-BS-013", name:"Stone Grey Cotton", price:2399,
+        image:"{{ url_for('static', filename='images/p1.png') }}", tags:["featured"]},
+      {id:14, sku:"SKU-BS-014", name:"Peach Cotton", price:2399,
+        image:"{{ url_for('static', filename='images/p12.png') }}", tags:["special"]},
+      {id:15, sku:"SKU-BS-015", name:"Jet Black Cotton", price:2899,
+        image:"{{ url_for('static', filename='images/p1.png') }}", tags:["bestseller","featured","special"]}
+    ];
+
+    // Rendering
+    const grid = document.getElementById("apGrid");
+
+    function render(filter="all"){
+      const list = filter === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.tags.includes(filter));
+
+      grid.innerHTML = list.map(p => `
+        <li class="card">
+          <a class="card-link" href="{{ url_for('product') }}?id=${p.id}">
+            <div class="thumb">
+              <img class="prod-img" src="${p.image}" alt="${p.name}">
+              <span class="tag">${p.tags[0] || "Bedsheet"}</span>
+            </div>
+          </a>
+          <div class="pad">
+            <h3>${p.name}</h3>
+            <div class="row">
+              ${fmtPKR(p.price)}
+              ${p.compareAt ? `<span class="price-old">${fmtPKR(p.compareAt)}</span>` : ""}
+            </div>
+            <div class="ap-shop-row">
+              <a class="btn btn-sm ap-shop-btn" href="{{ url_for('product') }}?id=${p.id}">Shop now</a>
+            </div>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    render();
+
+    // Tabs
+    document.querySelectorAll(".ap-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ap-tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
